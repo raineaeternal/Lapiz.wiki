@@ -1,0 +1,3 @@
+# Redecoration
+
+Page is WIP.
