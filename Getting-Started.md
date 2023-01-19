@@ -1,5 +1,11 @@
 This page will walk you through a common use of Zenject and Lapiz in Beat Saber mods: UI. Usually for using Zenject to handle UI, you will want a `UIManager` of some sort that gets installed to the menu location.
 
+### Prequisites
+* Lapiz (obviously)
+* Codegen
+* Custom-Types
+* BSML
+
 # Creating A Manager
 Start off by creating a new custom type for our class:
 ```cpp
