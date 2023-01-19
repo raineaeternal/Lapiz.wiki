@@ -9,8 +9,9 @@ Start off by creating a new custom type for our class:
 #include "custom-types/shared/macros.hpp"
 #include "lapiz/shared/macros.hpp"
 #include "Zenject/IInitializable.hpp"
+#include "System/IDisposable.hpp"
 
-#define INTERFACES { classof(::Zenject::IInitializable *) }
+#define INTERFACES { classof(::Zenject::IInitializable *), classof(::System::IDisposable *) }
 
 __DECLARE_TYPE_WRAPPER_INHERITANCE(ExampleMod::Managers, UIManager, 
 Il2CppTypeEnum::IL2CPP_TYPE_CLASS, Il2CppObject, "ExampleMod::Managers", INTERFACES, 0, nullptr, 
@@ -25,11 +26,12 @@ Next, let's override the `Initialize()` method that we inherit from `IInitializa
 #include "custom-types/shared/macros.hpp"
 #include "lapiz/shared/macros.hpp"
 #include "Zenject/IInitializable.hpp"
+#include "System/IDisposable.hpp"
 
 #include "GlobalNamespace/MainFlowCoordinator.hpp"
 #include "UI/UIFlowCoordinator.hpp"
 
-#define INTERFACES { classof(::Zenject::IInitializable *) }
+#define INTERFACES { classof(::Zenject::IInitializable *), classof(::System::IDisposable *) }
 
 #define GET_METHOD(method) \
 il2cpp_utils::il2cpp_type_check::MetadataGetter<&method>::get()
@@ -52,11 +54,12 @@ Now, we need to create a way for Zenject to inject our dependencies into our `UI
 #include "custom-types/shared/macros.hpp"
 #include "lapiz/shared/macros.hpp"
 #include "Zenject/IInitializable.hpp"
+#include "System/IDisposable.hpp"
 
 #include "GlobalNamespace/MainFlowCoordinator.hpp"
 #include "UI/UIFlowCoordinator.hpp"
 
-#define INTERFACES { classof(::Zenject::IInitializable *) }
+#define INTERFACES { classof(::Zenject::IInitializable *), classof(::System::IDisposable *) }
 
 #define GET_METHOD(method) \
 il2cpp_utils::il2cpp_type_check::MetadataGetter<&method>::get()
@@ -82,13 +85,14 @@ And finally we will add a field for our `MenuButton` that we will add and a meth
 #include "custom-types/shared/macros.hpp"
 #include "lapiz/shared/macros.hpp"
 #include "Zenject/IInitializable.hpp"
+#include "System/IDisposable.hpp"
 
 #include "GlobalNamespace/MainFlowCoordinator.hpp"
 #include "UI/UIFlowCoordinator.hpp"
 
 #include "bsml/shared/BSML/MenuButtons/MenuButton.hpp"
 
-#define INTERFACES { classof(::Zenject::IInitializable *) }
+#define INTERFACES { classof(::Zenject::IInitializable *), classof(::System::IDisposable *) }
 
 #define GET_METHOD(method) \
 il2cpp_utils::il2cpp_type_check::MetadataGetter<&method>::get()
