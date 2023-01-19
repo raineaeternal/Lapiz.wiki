@@ -7,4 +7,4 @@ Lapiz ports over many features from SiraUtil on PC to quest.
 Lapiz is a library that abstracts the more difficult and tedious parts of [Zenject](https://github.com/modesttree/Zenject) away from you, making your life easier.
 
 ## Zenject
-* [Getting Started]()
+* [What is Zenject?]()
