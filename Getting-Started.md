@@ -20,7 +20,7 @@ Il2CppTypeEnum::IL2CPP_TYPE_CLASS, Il2CppObject, "ExampleMod::Managers", INTERFA
 
 #undef INTERFACES
 ```
-Next, let's override the `Initialize()` method that we inherit from `IInitializable`. This is where we will run our code to handle the UI. We will also declare the fields that will store our dependencies.
+Next, let's override the `Initialize()` method that we inherit from `IInitializable`. This is where we will run our code to handle the UI. We will also declare the fields that will store our dependencies. We will also override the `Dispose` method we inherit from `IDisposable`; it is **very** important to clean up our garbage once the manager is cleaned up.
 ```cpp
 // include/UI/UIManager.hpp
 #include "custom-types/shared/macros.hpp"
@@ -43,7 +43,7 @@ Il2CppTypeEnum::IL2CPP_TYPE_CLASS, Il2CppObject, "ExampleMod::Managers", INTERFA
     DECLARE_PRIVATE_FIELD(::ExampleMod::UI::UIFlowCoordinator *, _uiFlowCoordinator);
 
     DECLARE_OVERRIDE_METHOD(void, Initialize, GET_METHOD(::Zenject::Initializable::Initialize));
-
+    DECLARE_OVERRIDE_METHOD(void, Dispose, GET_METHOD(::Zenject::IDisposable::Dispose));
 )
 
 #undef INTERFACES
@@ -74,6 +74,7 @@ Il2CppTypeEnum::IL2CPP_TYPE_CLASS, Il2CppObject, "ExampleMod::Managers", INTERFA
                  ::ExampleMod::UI::UIFlowCoordinator *uiFlowCoordinator);
 
     DECLARE_OVERRIDE_METHOD(void, Initialize, GET_METHOD(::Zenject::Initializable::Initialize));
+    DECLARE_OVERRIDE_METHOD(void, Dispose, GET_METHOD(::Zenject::IDisposable::Dispose));
 
 )
 
@@ -108,6 +109,7 @@ Il2CppTypeEnum::IL2CPP_TYPE_CLASS, Il2CppObject, "ExampleMod::Managers", INTERFA
                  ::ExampleMod::UI::UIFlowCoordinator *uiFlowCoordinator);
 
     DECLARE_OVERRIDE_METHOD(void, Initialize, GET_METHOD(::Zenject::Initializable::Initialize));
+    DECLARE_OVERRIDE_METHOD(void, Dispose, GET_METHOD(::Zenject::IDisposable::Dispose));
 
     DECLARE_INSTANCE_METHOD(void, ShowFlow);
 
@@ -139,8 +141,12 @@ namespace ExampleMod::UI {
                                      false, false);
     }
 
-    void ExampleMod::UI {
+    void ExampleMod::UI::Initialize {
         ::BSML::Register::RegisterMenuButton(_menuButton);
+    }
+
+    void ExampleMod::UI::Dispose {
+        ::BSML::Register::UnRegisterMenuButton(_menuButton);
     }
 }
 ```
