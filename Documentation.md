@@ -1,5 +1,5 @@
 * Lapiz
-  * [Macros]()
+  * [Macros](https://github.com/raineio/Lapiz/wiki/Macros)
   * Sabers
     * [LapizSaber]()
     * [LapizSaberFactory]()
